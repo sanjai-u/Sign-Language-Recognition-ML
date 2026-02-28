@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Language Recognition</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-dark text-light">
+
+<div class="container text-center mt-5">
+
+    <h1 class="mb-4">🤟 Real-Time Sign Language Recognition</h1>
+
+    <div class="row">
+        <div class="col-md-8">
+            <img src="{{ url_for('video_feed') }}" class="img-fluid rounded shadow">
+        </div>
+
+        <div class="col-md-4">
+            <h4>ASL Reference Guide</h4>
+            <img src="{{ url_for('static', filename='guide.png') }}" class="img-fluid rounded">
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <p>Built using MediaPipe + Machine Learning</p>
+    </div>
+
+</div>
+
+</body>
+</html>

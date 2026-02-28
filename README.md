@@ -20,9 +20,33 @@ The system performs:
 
 ## System Architecture
 
+```mermaid
+flowchart TD
 
-::contentReference[oaicite:0]{index=0}
+    Start([Start]) --> Capture[Capture Frame from Webcam]
 
+    Capture --> RGB[Convert Frame to RGB]
+
+    RGB --> Detect[MediaPipe Hand Detection]
+
+    Detect --> Decision{Hand Detected?}
+
+    Decision -- No --> Capture
+
+    Decision -- Yes --> Extract[Extract 21 Hand Landmarks]
+
+    Extract --> Normalize[Normalize Landmarks (Wrist-based Scaling)]
+
+    Normalize --> Features[Create 42-Feature Vector]
+
+    Features --> Predict[RandomForest Classifier Prediction]
+
+    Predict --> Smooth[Prediction Smoothing (Majority Voting)]
+
+    Smooth --> Display[Display Result in Flask Web Interface]
+
+    Display --> Capture
+```
 
 # Pipeline:
 

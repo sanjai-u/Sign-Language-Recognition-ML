@@ -18,7 +18,7 @@ The system performs:
 
 ---
 
-## System Architecture
+## System Flowchart
 
 ```mermaid
 flowchart TD
@@ -35,13 +35,13 @@ flowchart TD
 
     Decision -- Yes --> Extract[Extract 21 Hand Landmarks]
 
-    Extract --> Normalize[Normalize Landmarks (Wrist-based Scaling)]
+    Extract --> Normalize[Normalize Landmarks - Wrist Based Scaling]
 
-    Normalize --> Features[Create 42-Feature Vector]
+    Normalize --> Features[Create 42 Feature Vector]
 
     Features --> Predict[RandomForest Classifier Prediction]
 
-    Predict --> Smooth[Prediction Smoothing (Majority Voting)]
+    Predict --> Smooth[Prediction Smoothing - Majority Voting]
 
     Smooth --> Display[Display Result in Flask Web Interface]
 
